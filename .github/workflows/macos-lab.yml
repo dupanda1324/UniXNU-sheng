@@ -151,6 +151,14 @@ jobs:
             UniXNU/out/sheng/macos-27.3-26C5035r/sheng_macos/tree/.cache/xnu-work
             UniXNU/out/sheng/macos-27.3-26C5035r/sheng_macos/tree/.cache/fakeroot
             UniXNU/out/sheng/macos-27.3-26C5035r/sheng_macos/tree/build/xnu
+      - name: Update Wi-Fi dependency fetcher
+        run: |
+          # The pinned Ath12kWifi submodule predates the "branch tip moved" fallback;
+          # fetch the fixed fetcher (same source-lock schema) from the commit upstream main pins.
+          url=https://raw.githubusercontent.com/UniXNU/Ath12kWifi/aa9a1b024ffb5ca782fda6a4f43c23e32f5383af/tools/fetch-sources.py
+          target=device/drivers/Ath12kWifi/tools/fetch-sources.py
+          curl -fsSL --retry 5 --retry-all-errors --connect-timeout 15 -m 60 -o "$target" "$url"
+          echo "1df42a5f68db83bc6c281fdd31a1d280f522aa123a10249b804527957f89cc1b  $target" | shasum -a 256 -c -
       - name: Prepare installation
         working-directory: UniXNU
         run: |
